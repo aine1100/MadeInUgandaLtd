@@ -76,15 +76,15 @@ export default function Register() {
   };
 
   return (
-    <div className="h-screen w-screen bg-gray-100 flex items-center justify-center">
-      <div className="p-10 bg-white shadow-sm rounded-lg flex-col gap-5 flex w-[500px] h-[550px]">
-        <h1 className="text-xl font-semibold text-gray-600 text-center">
+    <div className="min-h-screen w-full bg-gray-100 flex items-center justify-center p-4">
+      <div className="p-6 md:p-10 bg-white shadow-sm rounded-lg flex-col gap-5 flex w-full max-w-md md:max-w-lg min-h-[550px]">
+        <h1 className="text-lg md:text-xl font-semibold text-gray-600 text-center">
           Welcome Create Your Account
         </h1>
         <form onSubmit={handleSubmit} className="flex flex-col gap-5">
           {inputData.map((field, index) => (
             <div className="flex flex-col gap-2" key={index}>
-              <label htmlFor={field.key} className="text-gray-700">
+              <label htmlFor={field.key} className="text-gray-700 text-sm md:text-base">
                 {field.name}
               </label>
               <input
@@ -94,18 +94,18 @@ export default function Register() {
                 placeholder={field.name}
                 value={formData[field.key]}
                 onChange={handleChange}
-                className={`w-full md:w-[400px] px-4 py-2 text-sm text-black placeholder:text-gray-500 focus:outline-none border border-gray-300 rounded-md shadow-sm focus:border-primary-color`}
+                className="w-full px-4 py-2 text-sm text-black placeholder:text-gray-500 focus:outline-none border border-gray-300 rounded-md shadow-sm focus:border-primary-color"
               />
             </div>
           ))}
           <button
             type="submit"
-            className="w-32 p-2 text-white font-semibold rounded-md bg-primary-color hover:bg-primary-dark transition-all duration-300"
+            className="w-full md:w-32 p-2 text-white font-semibold rounded-md bg-primary-color hover:bg-primary-dark transition-all duration-300"
           >
             Register
           </button>
         </form>
-        <p className="text-gray-500 text-md">
+        <p className="text-gray-500 text-sm md:text-md text-center">
           Already have an account?{" "}
           <a href="/login" className="text-primary-color hover:underline">
             Login

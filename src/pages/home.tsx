@@ -7,7 +7,7 @@ import Testimonials from "../components/testimonials"
 import WhoWeAre from "../components/whoWeare"
 export default function Home(){
     return(
-        <div className="mx-auto container font-sans">
+        <div className=" font-sans">
             <Navbar/>
             <Hero/>
             <WhoWeAre/>

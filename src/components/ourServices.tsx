@@ -36,10 +36,10 @@ export default function OurServices(){
     ]
     return(
         <div className="flex flex-col py-10 px-10">
-            <div className="flex gap-28 items-center py-20">
+            <div className="flex flex-wrap lg:flex-nowrap gap-28 items-center py-20">
                <div className="flex flex-col gap-5">
                <h1 className="text-2xl font-semibold text-gray-600">What we Offer?</h1>
-               <p className="w-[700px] text-gray-600">At Made In Uganda Online Ltd, we offer a comprehensive range of services designed to empower businesses and individuals across Uganda. From providing a seamless e-commerce platform to facilitating direct sales of agricultural products, we connect sellers to buyers with ease and efficiency. Our marketing and promotion strategies ensure your products reach the right audience, while our reliable logistics and delivery services guarantee prompt and safe transportation of goods. We also provide expert business consultancy, customer support, and training to help entrepreneurs succeed in today’s competitive market. With us, you gain access to innovative solutions that drive growth, build trust, and create meaningful impact within your community.</p>
+               <p className="max-w-[700px] text-gray-600">At Made In Uganda Online Ltd, we offer a comprehensive range of services designed to empower businesses and individuals across Uganda. From providing a seamless e-commerce platform to facilitating direct sales of agricultural products, we connect sellers to buyers with ease and efficiency. Our marketing and promotion strategies ensure your products reach the right audience, while our reliable logistics and delivery services guarantee prompt and safe transportation of goods. We also provide expert business consultancy, customer support, and training to help entrepreneurs succeed in today’s competitive market. With us, you gain access to innovative solutions that drive growth, build trust, and create meaningful impact within your community.</p>
 
                </div>
                <img

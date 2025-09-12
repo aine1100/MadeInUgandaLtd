@@ -60,15 +60,15 @@ export default function Login() {
   };
 
   return (
-    <div className="h-screen w-screen bg-gray-100 flex items-center justify-center">
-      <div className="p-10 bg-white shadow-sm rounded-lg flex-col gap-5 flex w-[500px]">
-        <h1 className="text-xl font-semibold text-gray-600 text-center">
+    <div className="min-h-screen w-full bg-gray-100 flex items-center justify-center p-4">
+      <div className="p-6 md:p-10 bg-white shadow-sm rounded-lg flex-col gap-5 flex w-full max-w-md md:max-w-lg">
+        <h1 className="text-lg md:text-xl font-semibold text-gray-600 text-center">
           Login to Your Account
         </h1>
         <form onSubmit={handleSubmit} className="flex flex-col gap-5">
           {inputData.map((field, index) => (
             <div className="flex flex-col gap-2" key={index}>
-              <label htmlFor={field.key} className="text-gray-700">
+              <label htmlFor={field.key} className="text-gray-700 text-sm md:text-base">
                 {field.name}
               </label>
               <input
@@ -89,7 +89,7 @@ export default function Login() {
             Login
           </button>
         </form>
-        <p className="text-gray-500 text-md text-center mt-2">
+        <p className="text-gray-500 text-sm md:text-md text-center mt-2">
           Don’t have an account?{" "}
           <a href="/register" className="text-primary-color hover:underline">
             Register

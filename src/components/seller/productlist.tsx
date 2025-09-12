@@ -233,28 +233,35 @@ const ProductList: React.FC = () => {
   const imageTemplate = (rowData: any) => {
     const baseURL = 'http://localhost:3000/uploads/';
     return rowData.image ? (
-      <img src={`${baseURL}${rowData.image}`} alt="Product" className="w-20 h-20 object-cover rounded-lg" />
+      <img src={`${baseURL}${rowData.image}`} alt="Product" className="w-16 h-16 md:w-20 md:h-20 object-cover rounded-lg" />
     ) : (
-      <span>No Image</span>
+      <span className="text-xs md:text-sm text-gray-500">No Image</span>
     );
   };
 
   return (
-    <div className="container mx-auto pr-10 py-6 ">
-      <div className="flex justify-between items-center mb-6">
-        <h1 className="text-xl font-semibold text-gray-700">Products</h1>
+    <div className="w-full py-6">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 gap-4">
+        <h1 className="text-lg md:text-xl font-semibold text-gray-700">Products</h1>
         <button
           type="button"
           onClick={() => setShowAddModal(true)}
-          className="px-6 py-2 bg-primary-color text-white font-semibold rounded-lg  transition duration-300"
+          className="px-4 md:px-6 py-2 bg-primary-color text-white font-semibold rounded-lg transition duration-300 text-sm md:text-base w-full sm:w-auto"
         >
           Add New Product
         </button>
       </div>
 
       {/* Product Table */}
-      <div className="card bg-white shadow-sm rounded-lg p-5 overflow-hidden">
-        <DataTable value={products} selection={selectedProduct} onSelectionChange={(e) => setSelectedProduct(e.value)} dataKey="id" tableStyle={{ minWidth: '60rem' }}>
+      <div className="card bg-white shadow-sm rounded-lg p-3 md:p-5 overflow-x-auto">
+        <DataTable 
+          value={products} 
+          selection={selectedProduct} 
+          onSelectionChange={(e) => setSelectedProduct(e.value)} 
+          dataKey="id" 
+          tableStyle={{ minWidth: '50rem' }}
+          className="text-sm md:text-base"
+        >
 
           <Column field="name" header="Name" />
           <Column field="price" header="Price (Dollars)" />
@@ -263,12 +270,20 @@ const ProductList: React.FC = () => {
           <Column body={imageTemplate} header="Image" />
           <Column
             body={(rowData: any) => (
-              <div className="flex gap-5">
-                <button className="text-primary-color" onClick={() => handleUpdateProduct(rowData)}>
-                  <FaPen />
+              <div className="flex gap-2 md:gap-5">
+                <button 
+                  className="text-primary-color hover:text-green-700 p-1 md:p-2 transition-colors duration-200" 
+                  onClick={() => handleUpdateProduct(rowData)}
+                  title="Edit Product"
+                >
+                  <FaPen className="text-sm md:text-base" />
                 </button>
-                <button className="text-red-600" onClick={() => handleDeleteProduct(rowData._id)}>
-                  <FaTrash />
+                <button 
+                  className="text-red-600 hover:text-red-800 p-1 md:p-2 transition-colors duration-200" 
+                  onClick={() => handleDeleteProduct(rowData._id)}
+                  title="Delete Product"
+                >
+                  <FaTrash className="text-sm md:text-base" />
                 </button>
               </div>
             )}
@@ -279,50 +294,50 @@ const ProductList: React.FC = () => {
 
       {/* Add Product Modal */}
       {showAddModal && (
-        <div className="fixed inset-0 flex justify-center items-center bg-gray-800 bg-opacity-50 z-50">
-          <div className="bg-white p-8 rounded-lg shadow-lg w-96">
+        <div className="fixed inset-0 flex justify-center items-center bg-gray-800 bg-opacity-50 z-50 p-4">
+          <div className="bg-white p-6 md:p-8 rounded-lg shadow-lg w-full max-w-md md:max-w-lg max-h-[90vh] overflow-y-auto">
             <div className="flex justify-between items-center mb-4">
-              <h2 className="text-xl font-semibold">Add Product</h2>
-              <button onClick={() => setShowAddModal(false)} className="text-xl text-gray-500">
+              <h2 className="text-lg md:text-xl font-semibold">Add Product</h2>
+              <button onClick={() => setShowAddModal(false)} className="text-lg md:text-xl text-gray-500 hover:text-gray-700">
                 <FaX />
               </button>
             </div>
             <form onSubmit={handleAddProduct}>
               <div className="mb-4">
-                <label className="block text-sm font-medium">Name</label>
+                <label className="block text-sm md:text-base font-medium mb-2">Name</label>
                 <input
                   type="text"
                   value={newProduct.name}
                   onChange={(e) => handleInputChange(e, 'name')}
-                  className="w-full px-4 py-2 text-sm border rounded-md"
+                  className="w-full px-3 md:px-4 py-2 text-sm md:text-base border rounded-md focus:outline-none focus:border-primary-color"
                 />
               </div>
               <div className="mb-4">
-                <label className="block text-sm font-medium">Category</label>
+                <label className="block text-sm md:text-base font-medium mb-2">Category</label>
                 <CustomDropdown options={['Fresh Products', 'Exported Products', "Handcrafted Products", "Non-Fresh Products"]} value={newProduct.category} onChange={(value) => setNewProduct({ ...newProduct, category: value })} />
               </div>
               <div className="mb-4">
-                <label className="block text-sm font-medium">Price</label>
+                <label className="block text-sm md:text-base font-medium mb-2">Price</label>
                 <input
                   type="number"
                   value={newProduct.price}
                   onChange={(e) => handleInputChange(e, 'price')}
-                  className="w-full px-4 py-2 text-sm border rounded-md"
+                  className="w-full px-3 md:px-4 py-2 text-sm md:text-base border rounded-md focus:outline-none focus:border-primary-color"
                 />
               </div>
               <div className="mb-4">
-                <label className="block text-sm font-medium">Quantity</label>
+                <label className="block text-sm md:text-base font-medium mb-2">Quantity</label>
                 <input
                   type="number"
                   value={newProduct.quantity}
                   onChange={(e) => handleInputChange(e, 'quantity')}
-                  className="w-full px-4 py-2 text-sm border rounded-md"
+                  className="w-full px-3 md:px-4 py-2 text-sm md:text-base border rounded-md focus:outline-none focus:border-primary-color"
                 />
               </div>
               <div className="mb-4">
                 <label
                   htmlFor="fileInput"
-                  className="cursor-pointer w-full bg-blue-600 text-white px-4 py-2 rounded-lg text-center inline-block  transition"
+                  className="cursor-pointer w-full bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-center inline-block transition text-sm md:text-base"
                 >
                   Upload Image
                 </label>
@@ -332,14 +347,15 @@ const ProductList: React.FC = () => {
                   accept="image/*"
                   onChange={handleImageChange}
                   className="hidden"
-                />   {imagePreview && (
-                  <div className="mt-4">
-                    <img src={imagePreview} alt="Preview" className="w-20 h-20 object-cover rounded-lg" />
+                />
+                {imagePreview && (
+                  <div className="mt-4 flex justify-center">
+                    <img src={imagePreview} alt="Preview" className="w-20 h-20 md:w-24 md:h-24 object-cover rounded-lg" />
                   </div>
                 )}
               </div>
               <div className="flex justify-end">
-                <button type="submit" className="px-6 py-2 bg-primary-color text-white font-semibold rounded-lg">
+                <button type="submit" className="w-full sm:w-auto px-6 py-2 bg-primary-color hover:bg-green-700 text-white font-semibold rounded-lg transition-colors duration-200 text-sm md:text-base">
                   Add Product
                 </button>
               </div>
@@ -354,55 +370,55 @@ const ProductList: React.FC = () => {
 
       {/* Update Product Modal */}
       {showUpdateModal && (
-        <div className="fixed inset-0 flex justify-center items-center bg-gray-800 bg-opacity-50 z-50">
-          <div className="bg-white p-8 rounded-lg shadow-lg w-96">
+        <div className="fixed inset-0 flex justify-center items-center bg-gray-800 bg-opacity-50 z-50 p-4">
+          <div className="bg-white p-6 md:p-8 rounded-lg shadow-lg w-full max-w-md md:max-w-lg max-h-[90vh] overflow-y-auto">
             <div className="flex justify-between items-center mb-4">
-              <h2 className="text-xl font-semibold">Update Product</h2>
-              <button onClick={() => setShowUpdateModal(false)} className="text-xl text-gray-500">
+              <h2 className="text-lg md:text-xl font-semibold">Update Product</h2>
+              <button onClick={() => setShowUpdateModal(false)} className="text-lg md:text-xl text-gray-500 hover:text-gray-700">
                 <FaX />
               </button>
             </div>
             <form onSubmit={handleSubmitUpdate}>
               <div className="mb-4">
-                <label className="block text-sm font-medium">Name</label>
+                <label className="block text-sm md:text-base font-medium mb-2">Name</label>
                 <input
                   type="text"
                   value={newProduct.name}
                   onChange={(e) => handleInputChange(e, 'name')}
-                  className="w-full px-4 py-2 text-sm border rounded-md"
+                  className="w-full px-3 md:px-4 py-2 text-sm md:text-base border rounded-md focus:outline-none focus:border-primary-color"
                 />
               </div>
               <div className="mb-4">
-                <label className="block text-sm font-medium">Category</label>
+                <label className="block text-sm md:text-base font-medium mb-2">Category</label>
                 <CustomDropdown options={['Fresh Products', 'Exported Products', "Handcrafted Products", "Non-Fresh Products"]} value={newProduct.category} onChange={(value) => setNewProduct({ ...newProduct, category: value })} />
               </div>
               <div className="mb-4">
-                <label className="block text-sm font-medium">Price</label>
+                <label className="block text-sm md:text-base font-medium mb-2">Price</label>
                 <input
                   type="number"
                   value={newProduct.price}
                   onChange={(e) => handleInputChange(e, 'price')}
-                  className="w-full px-4 py-2 text-sm border rounded-md"
+                  className="w-full px-3 md:px-4 py-2 text-sm md:text-base border rounded-md focus:outline-none focus:border-primary-color"
                 />
               </div>
               <div className="mb-4">
-                <label className="block text-sm font-medium">Quantity</label>
+                <label className="block text-sm md:text-base font-medium mb-2">Quantity</label>
                 <input
                   type="number"
                   value={newProduct.quantity}
                   onChange={(e) => handleInputChange(e, 'quantity')}
-                  className="w-full px-4 py-2 text-sm border rounded-md"
+                  className="w-full px-3 md:px-4 py-2 text-sm md:text-base border rounded-md focus:outline-none focus:border-primary-color"
                 />
               </div>
               <div className="mb-4">
                 <label
-                  htmlFor="fileInput"
-                  className="cursor-pointer w-full bg-blue-600 text-white px-4 py-2 rounded-lg text-center inline-block  transition"
+                  htmlFor="updateFileInput"
+                  className="cursor-pointer w-full bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-center inline-block transition text-sm md:text-base"
                 >
                   Upload Image
                 </label>
                 <input
-                  id="fileInput"
+                  id="updateFileInput"
                   type="file"
                   accept="image/*"
                   onChange={handleImageChange}
@@ -410,13 +426,13 @@ const ProductList: React.FC = () => {
                 />
 
                 {imagePreview && (
-                  <div className="mt-4">
-                    <img src={imagePreview} alt="Preview" className="w-20 h-20 object-cover rounded-lg" />
+                  <div className="mt-4 flex justify-center">
+                    <img src={imagePreview} alt="Preview" className="w-20 h-20 md:w-24 md:h-24 object-cover rounded-lg" />
                   </div>
                 )}
               </div>
               <div className="flex justify-end">
-                <button type="submit" className="px-6 py-2 bg-primary-color text-white font-semibold rounded-lg">
+                <button type="submit" className="w-full sm:w-auto px-6 py-2 bg-primary-color hover:bg-green-700 text-white font-semibold rounded-lg transition-colors duration-200 text-sm md:text-base">
                   Update Product
                 </button>
               </div>

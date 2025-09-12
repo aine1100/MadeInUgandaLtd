@@ -41,23 +41,23 @@ export default function PeopleNumber() {
             return () => clearInterval(timer); // Cleanup interval on unmount
         }, [targetNumber]);
 
-        return <p className="text-[50px] font-bold">{currentNumber.toLocaleString()}</p>;
+        return <p className="text-3xl md:text-4xl lg:text-5xl font-bold">{currentNumber.toLocaleString()}</p>;
     };
 
     return (
-        <div className="flex flex-col gap-10 items-center bg-primary-color px-10 py-10">
-            <div className="flex flex-wrap items-center gap-20">
+        <div className="flex flex-col gap-6 md:gap-10 items-center bg-primary-color px-4 md:px-10 py-10">
+            <div className="flex flex-col md:flex-row flex-wrap items-center justify-center gap-8 md:gap-12 lg:gap-20">
                 {numbers.map((number, index) => (
-                    <div key={index} className="flex items-center">
+                    <div key={index} className="flex flex-col md:flex-row items-center">
                         {/* Content */}
                         <div className="flex flex-col items-center gap-2 text-white">
                             <AnimatedNumber targetNumber={number.number} />
-                            <p className="text-xl font-semibold">{number.title}</p>
+                            <p className="text-lg md:text-xl font-semibold">{number.title}</p>
                         </div>
 
-                        {/* Vertical Line (except after the last item) */}
+                        {/* Vertical Line (except after the last item) - Hidden on mobile */}
                         {index !== numbers.length - 1 && (
-                            <div className="h-16 border-l border-white mx-20"></div>
+                            <div className="hidden md:block h-16 border-l border-white mx-8 lg:mx-20"></div>
                         )}
                     </div>
                 ))}

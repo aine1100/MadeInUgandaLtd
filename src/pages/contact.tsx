@@ -4,7 +4,7 @@ import Navbar from "../components/navbar"
 
 export default function Contact(){
     return(
-        <div className="mx-auto container font-sans">
+        <div className=" font-sans">
             <Navbar/>
             <ContactUs/>
             <Footer/>

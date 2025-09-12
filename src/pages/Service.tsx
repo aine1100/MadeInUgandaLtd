@@ -4,7 +4,7 @@ import OurServices from "../components/ourServices"
 
 export default function Services(){
     return(
-        <div className="mx-auto container font-sans">
+        <div className="font-sans">
             <Navbar/>
             <OurServices/>
             <Footer/>
